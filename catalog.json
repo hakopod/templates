@@ -7313,5 +7313,149 @@
     "docs_url": "https://prometheus.io/docs/alerting/latest/alertmanager/",
     "image": "docker.io/prom/alertmanager:v0.34.2@sha256:39d8bb3966c694a124428a3a88fbcffd40bd069129ecd47c059f8a3f17c55f3b",
     "port": 9093
+  },
+  {
+    "id": "rakazo",
+    "name": "Personal Agents (Rakazo)",
+    "category": "agent",
+    "description": "Your own AI agents that chat, remember, run routines and use your connected apps. They run on your server with a model from Hakopod Models or your own API key.",
+    "license": "Apache-2.0",
+    "upstream": "https://github.com/elie222/rakazo",
+    "required_secrets": [
+      "owner-password",
+      "encryption-key",
+      "session-secret",
+      "screen-secret",
+      "database-password",
+      "database-app-password"
+    ],
+    "requirements": [
+      "Choose a Hakopod chat model with a context of at least 32,768 tokens, an API key, or add a provider after signing in",
+      "Agents have no computer of their own in this preset: they cannot open a browser or run programs",
+      "The site address must be the address you open in the browser, because sign-in depends on it",
+      "Keep encryption-key with your database backups; without it, saved chats and credentials are unreadable",
+      "Email is off, so password reset by email does not work until you set up a mail server"
+    ],
+    "architectures": [
+      "amd64",
+      "arm64"
+    ],
+    "resource_summary": "4 services and one setup job; about 1.6 GiB of memory requested, with two separate volumes",
+    "verification": "Pinned upstream release and native AMD64/ARM64 images inspected. Runtime acceptance pending.",
+    "providers": [],
+    "configuration": "template",
+    "site_url_required": true,
+    "site_url_supported": true,
+    "database_config": false,
+    "secret_fields": [
+      {
+        "name": "owner-password",
+        "description": "Password for the first account, which you sign in with. Choose one yourself, with at least 16 characters. Changing it here later does not change the account.",
+        "format": "password",
+        "generate": false,
+        "optional": false
+      },
+      {
+        "name": "encryption-key",
+        "description": "Encrypts saved chats and credentials. Keep it unchanged and back it up with the database.",
+        "format": "token",
+        "generate": true,
+        "optional": false
+      },
+      {
+        "name": "session-secret",
+        "description": "Signs sign-in sessions. Changing it signs everyone out.",
+        "format": "token",
+        "generate": true,
+        "optional": false
+      },
+      {
+        "name": "screen-secret",
+        "description": "Signs links between the web server and the API. It must differ from session-secret.",
+        "format": "token",
+        "generate": true,
+        "optional": false
+      },
+      {
+        "name": "database-password",
+        "description": "Password of the bundled database's owner. Changing this secret does not change an existing database.",
+        "format": "password",
+        "generate": true,
+        "optional": false
+      },
+      {
+        "name": "database-app-password",
+        "description": "Password of the restricted database login that the application uses. It must differ from database-password.",
+        "format": "password",
+        "generate": true,
+        "optional": false
+      },
+      {
+        "name": "provider-key",
+        "description": "API key from Anthropic or OpenRouter, which bills you for use. Generated random text will not work.",
+        "format": "provider-key",
+        "generate": false,
+        "optional": true
+      }
+    ],
+    "sources": [
+      "https://github.com/elie222/rakazo/blob/a8377575f57d0f881803ca7944241062fc5d121f/docs/self-host-kubernetes.md",
+      "https://github.com/elie222/rakazo/blob/a8377575f57d0f881803ca7944241062fc5d121f/docs/examples/kubernetes/base/app/workloads.yaml",
+      "https://github.com/elie222/rakazo/blob/a8377575f57d0f881803ca7944241062fc5d121f/docs/self-host-models.md",
+      "https://github.com/elie222/rakazo/blob/a8377575f57d0f881803ca7944241062fc5d121f/infra/compose/Dockerfile",
+      "https://github.com/elie222/rakazo/blob/a8377575f57d0f881803ca7944241062fc5d121f/LICENSE"
+    ],
+    "deployable": true,
+    "config_fields": [
+      {
+        "name": "owner-email",
+        "label": "Your email",
+        "description": "You sign in with this address. It becomes the first account and the server administrator. Public sign-up stays closed.",
+        "default": "",
+        "required": true
+      },
+      {
+        "name": "model-source",
+        "label": "Model",
+        "description": "The model your agents use by default. You can add others after signing in.",
+        "default": "later",
+        "required": true,
+        "options": [
+          {
+            "value": "hakopod",
+            "label": "A model on this Hakopod server"
+          },
+          {
+            "value": "anthropic",
+            "label": "Anthropic API key"
+          },
+          {
+            "value": "openrouter",
+            "label": "OpenRouter API key"
+          },
+          {
+            "value": "later",
+            "label": "Choose after signing in"
+          }
+        ]
+      },
+      {
+        "name": "model-name",
+        "label": "Hakopod model",
+        "description": "Name of a running chat model in this project, as shown under Models. Small models on a CPU answer slowly and make more mistakes with tools.",
+        "default": "",
+        "required": true,
+        "when": {
+          "field": "model-source",
+          "value": "hakopod"
+        }
+      }
+    ],
+    "notes": [
+      "Your prompts stay on your server only when agents use a Hakopod model. An API key sends them to that provider, and connected apps receive what agents send them.",
+      "Rakazo asks GitHub for its latest release when an administrator opens its admin page. Its product analytics are off."
+    ],
+    "docs_url": "https://rakazo.com/docs/",
+    "logo": "/template-assets/rakazo/logo.png"
   }
 ]
