@@ -314,3 +314,10 @@ The unmodified Outpost logo comes from `images/outpost-logo-white.svg` at upstre
 commit `27ebb3587ee974e55cf443c643b087db7bf9216e` (v1.6.0). The upstream
 Apache-2.0 license is retained in [LICENSE-Outpost](LICENSE-Outpost).
 The Outpost and Hookdeck names and logos remain their owners' marks.
+
+## Rakazo
+
+The unmodified Rakazo logo comes from `apps/web/public/icon-192.png` at upstream
+commit `a8377575f57d0f881803ca7944241062fc5d121f` (v0.44.1). The upstream
+Apache-2.0 license is retained in [LICENSE-Rakazo](LICENSE-Rakazo).
+The Rakazo name and logo remain their owner's marks.
