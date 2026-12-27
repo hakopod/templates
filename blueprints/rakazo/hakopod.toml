@@ -1,0 +1,237 @@
+# Personal Agents: Rakazo v0.44.1 with its own database.
+# The catalog planner adds the chosen model connection to api and worker.
+schema_version = 1
+name = "template"
+
+[services.db]
+image = "docker.io/library/postgres:17.11-alpine@sha256:18cfe3ef5e6815560c98237d6216d1e5119702fb0f3894c8785dd58b8bbe5d73"
+port = 5432
+public = false
+size = "medium"
+replicas = 1
+run_as_user = 70
+run_as_group = 70
+fs_group = 70
+update_strategy = "recreate"
+networks = ["default"]
+
+[services.db.volume]
+mount_path = "/var/lib/postgresql/data"
+size_gib = 5
+
+[services.db.env]
+PGDATA = "/var/lib/postgresql/data/pgdata"
+POSTGRES_DB = "rakazo"
+POSTGRES_USER = "rakazo"
+
+[services.db.secrets.POSTGRES_PASSWORD]
+ref = "database-password"
+
+# Applies migrations as the database owner, creates the restricted login that the
+# application uses, then creates the first account. Every step can run again.
+[services.setup]
+image = "ghcr.io/elie222/rakazo/app:v0.44.1@sha256:959bd573f90f2dd0abd31211e30fd331ee2b3c9b57dbcea5ace9cb806e5cf8a5"
+public = false
+replicas = 1
+run_as_user = 1000
+run_as_group = 1000
+fs_group = 1000
+working_dir = "/app/apps/api"
+networks = ["default"]
+command = ["/bin/sh", "-ec"]
+args = ["node dist/cli/migrate-database.js && exec node dist/cli/bootstrap-owner.js"]
+depends_on = ["db"]
+
+[services.setup.job]
+timeout_seconds = 600
+retries = 1
+
+[services.setup.resources]
+cpu_request = "100m"
+cpu_limit = "2"
+memory_request = "256Mi"
+memory_limit = "1536Mi"
+
+[services.setup.env]
+BETTER_AUTH_URL = "https://catalog.example.test"
+CONTENT_ENCRYPTION = "on"
+NODE_ENV = "production"
+OWNER_EMAIL = "{{config.owner-email}}"
+
+[services.setup.secrets.BETTER_AUTH_SECRET]
+ref = "session-secret"
+
+[services.setup.secrets.ENCRYPTION_KEY]
+ref = "encryption-key"
+
+[services.setup.secrets.OWNER_PASSWORD]
+ref = "owner-password"
+
+[services.setup.bindings.DATABASE_MIGRATION_URL]
+service = "db"
+protocol = "postgres"
+username = "rakazo"
+database = "rakazo"
+
+[services.setup.bindings.DATABASE_MIGRATION_URL.password]
+ref = "database-password"
+
+[services.setup.bindings.DATABASE_URL]
+service = "db"
+protocol = "postgres"
+username = "rakazo_app"
+database = "rakazo"
+
+[services.setup.bindings.DATABASE_URL.password]
+ref = "database-app-password"
+
+[services.api]
+image = "ghcr.io/elie222/rakazo/app:v0.44.1@sha256:959bd573f90f2dd0abd31211e30fd331ee2b3c9b57dbcea5ace9cb806e5cf8a5"
+port = 3100
+public = false
+replicas = 1
+run_as_user = 1000
+run_as_group = 1000
+fs_group = 1000
+working_dir = "/app/apps/api"
+healthcheck = "/ready"
+startup_timeout_seconds = 600
+termination_grace_seconds = 60
+update_strategy = "recreate"
+networks = ["default"]
+command = ["node", "--enable-source-maps", "dist/index.js"]
+depends_on = ["setup"]
+mounts = [{ volume = "data", mount_path = "/data" }]
+
+[services.api.resources]
+cpu_request = "200m"
+cpu_limit = "2"
+memory_request = "512Mi"
+memory_limit = "1536Mi"
+
+[services.api.env]
+AGENT_RUNTIME = "pi"
+ANALYTICS_PROVIDER = "none"
+API_HOST = "0.0.0.0"
+API_PORT = "3100"
+API_URL = "https://catalog.example.test"
+AUTH_PASSWORD_ENABLED = "true"
+BETTER_AUTH_URL = "https://catalog.example.test"
+CONTENT_ENCRYPTION = "on"
+DATA_DIR = "/data"
+DB_POOL_MAX = "10"
+EMAIL_PROVIDER = "none"
+NODE_ENV = "production"
+RAKAZO_ADMIN_EMAILS = "{{config.owner-email}}"
+SANDBOX_PROVIDER = "none"
+SECRET_STORE = "encrypted"
+SIGNUPS_ENABLED = "false"
+USER_DEVICES_ENABLED = "false"
+WAKEUP_DRIVER = "graphile"
+WEB_ORIGIN = "https://catalog.example.test"
+
+[services.api.secrets.BETTER_AUTH_SECRET]
+ref = "session-secret"
+
+[services.api.secrets.ENCRYPTION_KEY]
+ref = "encryption-key"
+
+[services.api.secrets.SCREEN_PROXY_SECRET]
+ref = "screen-secret"
+
+[services.api.bindings.DATABASE_URL]
+service = "db"
+protocol = "postgres"
+username = "rakazo_app"
+database = "rakazo"
+
+[services.api.bindings.DATABASE_URL.password]
+ref = "database-app-password"
+
+[services.worker]
+image = "ghcr.io/elie222/rakazo/app:v0.44.1@sha256:959bd573f90f2dd0abd31211e30fd331ee2b3c9b57dbcea5ace9cb806e5cf8a5"
+public = false
+replicas = 1
+run_as_user = 1000
+run_as_group = 1000
+fs_group = 1000
+working_dir = "/app/apps/worker"
+startup_timeout_seconds = 300
+termination_grace_seconds = 60
+update_strategy = "recreate"
+networks = ["default"]
+command = ["node", "--enable-source-maps", "--max-semi-space-size=64", "dist/index.js"]
+depends_on = ["api"]
+mounts = [{ volume = "data", mount_path = "/data" }]
+
+[services.worker.resources]
+cpu_request = "200m"
+cpu_limit = "2"
+memory_request = "512Mi"
+memory_limit = "1536Mi"
+
+[services.worker.env]
+AGENT_RUNTIME = "pi"
+ANALYTICS_PROVIDER = "none"
+API_URL = "https://catalog.example.test"
+BETTER_AUTH_URL = "https://catalog.example.test"
+CONTENT_ENCRYPTION = "on"
+DATA_DIR = "/data"
+DB_POOL_MAX = "10"
+EMAIL_PROVIDER = "none"
+NODE_ENV = "production"
+SANDBOX_PROVIDER = "none"
+SECRET_STORE = "encrypted"
+USER_DEVICES_ENABLED = "false"
+WAKEUP_DRIVER = "graphile"
+WEB_ORIGIN = "https://catalog.example.test"
+
+[services.worker.secrets.ENCRYPTION_KEY]
+ref = "encryption-key"
+
+[services.worker.bindings.DATABASE_URL]
+service = "db"
+protocol = "postgres"
+username = "rakazo_app"
+database = "rakazo"
+
+[services.worker.bindings.DATABASE_URL.password]
+ref = "database-app-password"
+
+[services.main]
+image = "ghcr.io/elie222/rakazo/app:v0.44.1@sha256:959bd573f90f2dd0abd31211e30fd331ee2b3c9b57dbcea5ace9cb806e5cf8a5"
+port = 5173
+public = true
+replicas = 1
+run_as_user = 1000
+run_as_group = 1000
+fs_group = 1000
+working_dir = "/app/apps/web"
+healthcheck = "/"
+startup_timeout_seconds = 300
+# Replies stream while the agent works, with quiet periods in between.
+ingress_timeout_seconds = 3600
+networks = ["default"]
+command = ["node_modules/.bin/vite", "preview", "--host", "0.0.0.0", "--port", "5173"]
+depends_on = ["api"]
+
+[services.main.resources]
+cpu_request = "100m"
+cpu_limit = "1"
+memory_request = "256Mi"
+memory_limit = "768Mi"
+
+[services.main.env]
+API_PROXY_TARGET = "http://api:3100"
+NODE_ENV = "production"
+RAKAZO_HOST = "{{site_hostname}}"
+RAKAZO_PUBLIC_URL = "https://catalog.example.test"
+RAYON_NUM_THREADS = "4"
+
+[services.main.secrets.SCREEN_PROXY_SECRET]
+ref = "screen-secret"
+
+[networks.default]
+
+[volumes.data]
+size_gib = 5
