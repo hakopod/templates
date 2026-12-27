@@ -1860,5 +1860,16 @@
     "source": "OCI registry manifest inspection",
     "image_config_inspected": true,
     "checked_at": "2026-11-05"
+  },
+  {
+    "reference": "ghcr.io/elie222/rakazo/app:v0.44.1",
+    "digest": "sha256:959bd573f90f2dd0abd31211e30fd331ee2b3c9b57dbcea5ace9cb806e5cf8a5",
+    "platforms": [
+      "amd64",
+      "arm64"
+    ],
+    "source": "OCI registry manifest inspection",
+    "image_config_inspected": true,
+    "checked_at": "2026-12-27"
   }
 ]

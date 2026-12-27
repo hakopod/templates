@@ -1,0 +1,65 @@
+{
+  "checked_at": "2026-12-27",
+  "upstream_release": "v0.44.1",
+  "upstream_commit": "a8377575f57d0f881803ca7944241062fc5d121f",
+  "upstream_license": "Apache-2.0",
+  "method": "Anonymous registry inspection of the index, both platform manifests and their configurations. Runtime acceptance is recorded in migration.json.",
+  "images": [
+    {
+      "reference": "ghcr.io/elie222/rakazo/app:v0.44.1",
+      "index_digest": "sha256:959bd573f90f2dd0abd31211e30fd331ee2b3c9b57dbcea5ace9cb806e5cf8a5",
+      "selected_platforms": [
+        {
+          "platform": {
+            "architecture": "amd64",
+            "os": "linux"
+          },
+          "manifest_digest": "sha256:c4376299a251d713207bbeda634f49d357466762abf4489e910de675df52a770",
+          "config_digest": "sha256:2ba6f25c6806807773d0fe837ff8ff8be450cfc7596a9ac00311ddc5ceab80e2",
+          "user": "node",
+          "entrypoint": [
+            "docker-entrypoint.sh"
+          ],
+          "cmd": [
+            "pnpm",
+            "--filter",
+            "@rakazo/api",
+            "start"
+          ],
+          "working_dir": "/app",
+          "labels": {
+            "org.opencontainers.image.created": "2026-12-26T10:48:57.391Z",
+            "org.opencontainers.image.licenses": "Apache-2.0",
+            "org.opencontainers.image.revision": "a8377575f57d0f881803ca7944241062fc5d121f",
+            "org.opencontainers.image.source": "https://github.com/elie222/rakazo"
+          }
+        },
+        {
+          "platform": {
+            "architecture": "arm64",
+            "os": "linux"
+          },
+          "manifest_digest": "sha256:18eae585a7a258b1d1fc6efc0dafb126d742d6b33919d330029880779f85a19a",
+          "config_digest": "sha256:f7aaf8cf6707402fba4bc7b8a8660629da6e2a5985abb2a5f42f9bf3de644f57",
+          "user": "node",
+          "entrypoint": [
+            "docker-entrypoint.sh"
+          ],
+          "cmd": [
+            "pnpm",
+            "--filter",
+            "@rakazo/api",
+            "start"
+          ],
+          "working_dir": "/app",
+          "labels": {
+            "org.opencontainers.image.created": "2026-12-26T10:48:57.391Z",
+            "org.opencontainers.image.licenses": "Apache-2.0",
+            "org.opencontainers.image.revision": "a8377575f57d0f881803ca7944241062fc5d121f",
+            "org.opencontainers.image.source": "https://github.com/elie222/rakazo"
+          }
+        }
+      ]
+    }
+  ]
+}
