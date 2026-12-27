@@ -39,7 +39,22 @@ fs_group = 1000
 working_dir = "/app/apps/api"
 networks = ["default"]
 command = ["/bin/sh", "-ec"]
-args = ["node dist/cli/migrate-database.js && exec node dist/cli/bootstrap-owner.js"]
+# A new pod can be refused by the network for its first seconds, so wait for the
+# database before the migration, which should run only once.
+args = ['''
+node -e '
+const deadline = Date.now() + 60000;
+(function connect() {
+  const socket = require("node:net").connect(5432, "db");
+  socket.once("connect", () => process.exit(0));
+  socket.once("error", () => {
+    if (Date.now() > deadline) { console.error("The database cannot be reached."); process.exit(1); }
+    setTimeout(connect, 1000);
+  });
+})()'
+node dist/cli/migrate-database.js
+exec node dist/cli/bootstrap-owner.js
+''']
 depends_on = ["db"]
 
 [services.setup.job]
