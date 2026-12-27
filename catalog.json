@@ -7341,7 +7341,7 @@
       "arm64"
     ],
     "resource_summary": "4 services and one setup job; about 1.6 GiB of memory requested, with two separate volumes",
-    "verification": "Pinned upstream release and native AMD64/ARM64 images inspected. Runtime acceptance pending.",
+    "verification": "Verified on AMD64 and ARM64 with a Hakopod model: installation, sign-in, closed sign-up, an agent's replies and a password reset. API key providers, connected apps and backup restoration were not tested.",
     "providers": [],
     "configuration": "template",
     "site_url_required": true,

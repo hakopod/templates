@@ -1,0 +1,11 @@
+{
+  "status": "native",
+  "upstream_source": "https://github.com/elie222/rakazo/tree/a8377575f57d0f881803ca7944241062fc5d121f",
+  "blockers": [],
+  "runtime_verified": true,
+  "reviewed_at": "2026-12-27",
+  "runtime_evidence": [
+    "https://github.com/hakopod/hakopod/actions/runs/52066971172",
+    "https://github.com/hakopod/hakopod/actions/runs/52064931949"
+  ]
+}
