@@ -19,7 +19,7 @@ All application processes run as the image's unprivileged user, UID 1000.
 - An HTTPS site address, decided before the first deployment. Sign-in works only at
   that address.
 - A Hakopod chat model in the same project and environment with a context of at least
-  32,768 tokens, an API key from Anthropic or OpenRouter, or a provider that you add
+  16,384 tokens, an API key from Anthropic or OpenRouter, or a provider that you add
   after signing in.
 
 The engine adds the model connection to `api` and `worker` from the `model-source`

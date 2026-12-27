@@ -7330,7 +7330,7 @@
       "database-app-password"
     ],
     "requirements": [
-      "Choose a Hakopod chat model with a context of at least 32,768 tokens, an API key, or add a provider after signing in",
+      "Choose a Hakopod chat model with a context of at least 16,384 tokens, an API key, or add a provider after signing in",
       "Agents have no computer of their own in this preset: they cannot open a browser or run programs",
       "The site address must be the address you open in the browser, because sign-in depends on it",
       "Keep encryption-key with your database backups; without it, saved chats and credentials are unreadable",
