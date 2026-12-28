@@ -7333,7 +7333,7 @@
       "Choose a Hakopod chat model with a context of at least 16,384 tokens, an API key, or add a provider after signing in",
       "Agents have no computer of their own in this preset: they cannot open a browser or run programs",
       "The site address must be the address you open in the browser, because sign-in depends on it",
-      "Keep encryption-key with your database backups; without it, saved chats and credentials are unreadable",
+      "Keep a copy of encryption-key apart from your backups; without it, saved chats and credentials are unreadable",
       "Email is off, so password reset by email does not work until you set up a mail server"
     ],
     "architectures": [
@@ -7357,7 +7357,7 @@
       },
       {
         "name": "encryption-key",
-        "description": "Encrypts saved chats and credentials. Keep it unchanged and back it up with the database.",
+        "description": "Encrypts saved chats and credentials. Keep it unchanged, and keep a copy outside the server, apart from the backups.",
         "format": "token",
         "generate": true,
         "optional": false

@@ -36,8 +36,9 @@ configuration.
 
 - `owner-password`: password of the first account. Choose it yourself. Changing the
   secret later does not change the account.
-- `encryption-key`: encrypts chats and saved credentials. Keep it unchanged and back it
-  up together with the database.
+- `encryption-key`: encrypts chats, memories, files and saved credentials. Keep it
+  unchanged, and keep a copy outside the server, apart from the backups. Names, routine
+  prompts and some other data are not encrypted, so protect the backups too.
 - `session-secret`: signs sign-in sessions. Changing it signs everyone out.
 - `screen-secret`: signs links between the web server and the API. It must differ from
   `session-secret`.
